@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person 🐾🎀</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Poppins:wght@400;600&family=Playfair+Display:ital,wght@1,500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            background-color: #ffe5ec;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            transition: background-color 0.3s ease;
+        }
+        .container {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 20px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(255, 182, 193, 0.5);
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            border: 3px dashed #ffb3c6;
+            position: absolute;
+            z-index: 10;
+            backdrop-filter: blur(5px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        /* ----- Old Money Vintage Letter Box ----- */
+        .vintage-letter {
+            background: #fdf6e2 !important;
+            border: 2px solid #d4af37 !important;
+            box-shadow: 5px 5px 20px rgba(0,0,0,0.15) !important;
+            padding: 25px 20px !important;
+            border-radius: 12px !important;
+        }
+        .letter-text {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: #4a3b2c;
+            text-align: left;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* ----- Titles & Typography ----- */
+        h1, h2 {
+            font-family: 'Fredoka One', cursive;
+            color: #ff4d6d;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+        p {
+            color: #590d22;
+            font-size: 15px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        /* ----- Page 1: Start Page ----- */
+        #startPage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .start-title {
+            font-size: 26px;
+            margin-bottom: 5px;
+        }
+        .start-subtitle {
+            color: white;
+            font-size: 13px;
+            background-color: #ffb3c6;
+            padding: 2px 8px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .paws {
+            font-size: 24px;
+            margin-bottom: 10px;
+            display: flex;
+            gap: 8px;
+        }
+        .cat-emoji-start {
+            font-size: 55px;
+            animation: bounceStart 2s ease-in-out infinite alternate;
+        }
+        @keyframes bounceStart {
+            0% { transform: translateY(0px) rotate(-5deg); }
+            100% { transform: translateY(-15px) rotate(5deg); }
+        }
+
+        /* ----- Buttons ----- */
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            position: relative;
+            min-height: 240px;
+            margin-top: 15px;
+        }
+        .btn {
+            background: #ff758f;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 5px 15px rgba(255, 117, 143, 0.4);
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn:hover {
+            background: #ff4d6d;
+            transform: scale(1.03);
+        }
+        .begin-btn {
+            background: #ff4d6d;
+            font-family: 'Fredoka One', cursive;
+            font-size: 18px;
+            padding: 12px 35px;
+        }
+        .shuffled {
+            position: absolute;
+        }
+        #btn4 {
+            display: none;
+            background: #c9184a;
+            box-shadow: 0 5px 15px rgba(201, 24, 74, 0.4);
+            z-index: 100;
+        }
+
+        /* ----- Decorative Elements ----- */
+        .teddy-bg {
+            font-size: 35px;
+            margin-bottom: 10px;
+            animation: float 3s ease-in-out infinite alternate;
+        }
+        .paper-teddy {
+            font-size: 60px;
+            animation: bounceStart 2s ease-in-out infinite alternate;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-10px) rotate(5deg); }
+        }
+        .heart-pulse {
+            font-size: 60px;
+            animation: pulse 1.2s infinite;
+            margin-bottom: 15px;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        /* ----- Page 3: Glitch Screen ----- */
+        #glitchPage {
+            background: #111;
+            border: 3px dashed #ff0055;
+            box-shadow: 0 10px 30px rgba(255, 0, 85, 0.5);
+            color: #fff;
+        }
+        .glitch-text {
+            font-family: 'Fredoka One', cursive;
+            color: #ff0055;
+            font-size: 24px;
+            margin-bottom: 20px;
+            animation: textGlitch 0.3s linear infinite;
+        }
+        @keyframes textGlitch {
+            0% { text-shadow: 2px 2px #00ffff; }
+            50% { text-shadow: -2px -2px #ffff00; }
+            100% { text-shadow: 2px -2px #00ffff; }
+        }
+        .glitch-btn {
+            background: #ff0055;
+            font-family: 'Fredoka One', cursive;
+        }
+
+        /* ----- Utilities ----- */
+        .flying {
+            position: fixed !important;
+            animation: flyAround 0.6s linear infinite;
+        }
+        @keyframes flyAround {
+            0% { top: 15%; left: 20%; }
+            25% { top: 75%; left: 15%; }
+            50% { top: 25%; left: 75%; }
+            75% { top: 80%; left: 70%; }
+            100% { top: 15%; left: 20%; }
+        }
+        .hidden { display: none !important; }
+        .fade-out { opacity: 0 !important; transform: translateY(-20px); pointer-events: none; }
+        body.glitch-bg-active { background-color: #000 !important; }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://pub-8419615cb3844f2bb703b41d06ff3520.r2.dev/yt-short-audio-2.mp3" type="audio/mp3">
+    </audio>
+
+    <div class="container" id="startPage">
+        <div class="paws">🐾 🐾 🐾 🐾</div>
+        <div class="cat-emoji-start">🐱🎀</div>
+        <h1 class="start-title">I have something special to tell you...</h1>
+        <p class="start-subtitle">something will change you</p>
+        <div class="paws">🐾 🐾 🐾 🐾</div>
+        <button class="btn begin-btn" onclick="startSurprise()">Begin ✨</button>
+    </div>
+
+    <div class="container hidden" id="gamePage">
+        <div class="teddy-bg">🧸 🧸 🧸 🧸 🧸</div>
+        <h1 id="questionText">Do you still like me? 👉👈</h1>
+        
+        <div class="btn-container" id="btnContainer">
+            <button class="btn" id="btn1" onclick="handleShuffle()">No 🥺</button>
+            <button class="btn" id="btn2" onclick="handleShuffle()">Yes! ✨</button>
+            <button class="btn" id="btn3" onclick="handleShuffle()">Of course Yes! 💕</button>
+            <button class="btn" id="btn4" onclick="handleBtn4Click()">Honestly, I love you ❤️</button>
+        </div>
+    </div>
+
+    <div class="container hidden" id="glitchPage">
+        <div style="font-size: 50px; margin-bottom: 10px;">😜☠️</div>
+        <h1 class="glitch-text">Tune aise kaise soch liya itne jldi aur asani se prapose kr dunga? 😂🤷‍♂️</h1>
+        <button class="btn glitch-btn" onclick="recoverFromGlitch()">Next ➡️</button>
+    </div>
+
+    <div class="container hidden" id="teddyPaperPage">
+        <div class="paper-teddy">🧸📝</div>
+        <h2>I know you love me hehe! 🥰</h2>
+        <p>Mujhe pehle se pata tha tum haan hi kahogi! Par abhi surprise khatam nahi hua... 😉</p>
+        <button class="btn" onclick="goToLetterPage()">Next ➡️</button>
+    </div>
+
+    <div class="container vintage-letter hidden" id="letterPage">
+        <div style="font-size: 30px; text-align: center; margin-bottom: 10px;">✉️✨</div>
+        <div class="letter-text">
+            Laiba, maine aaj tak kisi ko prapose nahi kiya hai toh mujhe nahi pata kaise karte hain, par maine tumhare liye kuch try kiya hai toh please is par mann ja na... I love you yaarr!
+        </div>
+        <div class="letter-text">
+            Main tumhein kabhi ditch nahi kar sakta, main toh aisa soch bhi nahi sakta yrr. Bhai, tere sath meri kitni saari cheezon judi hui hain yr! 27 Oct se main sirf tere baare mein sochta hoon roj ki tu aayegi aur hum dher saari baatein karenge. Tu meri life ke itni close hai ki main kabhi soch nahi sakta tujhe chhodne ke baare mein.
+        </div>
+        <div class="letter-text">
+            Aur vo jo 2-3 din hum continue baat karte the na, vo din hi alag the yr! Maine pucha bhi tha ki tu itni happy kaise hai par pata nahi chala. Tere sath maine apni imagination mein kaafi saare plans banaye hain—tere sath ghumna, tujhe jo chahiye, jahan jana hai tere saare fav places cover karna.
+        </div>
+        <div class="letter-text">
+            Aur sach kahun toh tune mujhe itna sudhara hai... main pehle kaisa tha aur ab kaisa hoon. Maine love and all that shit pe vishwas karna chhod diya tha, but tune meri help ki aur mujhe ab pata chal raha hai love kya hota hai. Ab pata chal raha hai jb teri yaad aati hai aur mil nahi paate toh kya feel hota hai. Hamara kalesh bhi ho jaye toh main tujhse mil nahi pata hoon... haan hamara relationship toh insane hai hi, jis relationship mein hum mile nahi fir bhi itni strong hai.
+        </div>
+        <div class="letter-text" style="font-weight: bold; color: #a12c2c;">
+            I love you so much, I love you sooo much Laiba! Main waada karta hoon ki hamesha tere sath khada rahunga, tere smile ko protect karunga aur tujhe itna pyaar dunga ki tu sab bhool jayegi.
+        </div>
+        <div class="letter-text" style="font-weight: bold; text-align: center; margin-top: 15px; font-size: 15px; border-top: 1px dashed #c2a670; padding-top: 15px;">
+            Mera gussa, mera pyaar, meri baatein aur meri puri life ab sirf tere liye hai. Kya tu sach mein mera permanent hissa banegi? Hamesha ke liye meri ban kar rahegi? Please accept my proposal, I love you infinitely! ❤️✨
+        </div>
+        
+        <button class="btn" onclick="goToMeltPage()" style="margin-top: 15px; background: #8b5a2b; box-shadow: 0 5px 15px rgba(139,90,43,0.3); width: 100%;">Read & Next ➡️</button>
+    </div>
+
+    <div class="container hidden" id="meltPage">
+        <div class="heart-pulse">🌹❤️✨</div>
+        <h2>Suno Laiba... 👇</h2>
+        <p style="font-family: 'Playfair Display', serif; font-style: italic; font-size: 17px; color: #4a0d17; line-height: 1.7; margin-top: 15px;">
+            "Tumhari muskaan na, meri poori duniya ki sabse keemati cheez hai. Aur ab tumhare paas koi option nahi bacha hai—itna pyaara gussa karne ka haq aur itna behisaab pyaar paane ka naseeb sirf tumhara hi hai. 
+            <br><br>
+            Chalo ab zyada socho mat, bas haan keh do... tumhare bina ye dil waise bhi adhoora hai."
+        </p>
+        <div class="teddy-bg" style="margin-top: 20px;">🧸♾️💞</div>
+    </div>
+
+    <script>
+        let clickCount = 0;
+        let isFlying = false;
+        let canProceed = false;
+        let teaseInterval;
+
+        const startPage = document.getElementById('startPage');
+        const gamePage = document.getElementById('gamePage');
+        const glitchPage = document.getElementById('glitchPage');
+        const teddyPaperPage = document.getElementById('teddyPaperPage');
+        const letterPage = document.getElementById('letterPage');
+        const meltPage = document.getElementById('meltPage');
+        const music = document.getElementById('bgMusic');
+        
+        const container = document.getElementById('btnContainer');
+        const btn4 = document.getElementById('btn4');
+        const buttons = [document.getElementById('btn1'), document.getElementById('btn2'), document.getElementById('btn3')];
+
+        const teaseTexts = [
+            "Hehe nahi milega! 😜",
+            "Try harder bacha! 🏃‍♀️💨",
+            "Chalo ab de deti hoon... Oh fir miss! 😂",
+            "Pakad ke dikhao jaldi se! 🐾",
+            "Uff thak gayi kya? 🥺"
+        ];
+
+        function startSurprise() {
+            startPage.classList.add('fade-out');
+            setTimeout(() => {
+                startPage.classList.add('hidden');
+                gamePage.classList.remove('hidden');
+            }, 500);
+        }
+
+        function handleShuffle() {
+            clickCount++;
+            buttons.forEach(btn => {
+                btn.classList.add('shuffled');
+                const maxX = container.clientWidth - btn.clientWidth;
+                const maxY = container.clientHeight - btn.clientHeight;
+                const randomX = Math.floor(Math.random() * Math.max(maxX, 10));
+                const randomY = Math.floor(Math.random() * Math.max(maxY, 10));
+                btn.style.left = randomX + 'px';
+                btn.style.top = randomY + 'px';
+            });
+
+            if (clickCount === 6) {
+                setTimeout(() => {
+                    gamePage.classList.add('hidden');
+                    document.body.classList.add('glitch-bg-active');
+                    glitchPage.classList.remove('hidden');
+                }, 300);
+            }
+        }
+
+        function recoverFromGlitch() {
+            glitchPage.classList.add('hidden');
+            document.body.classList.remove('glitch-bg-active');
+            gamePage.classList.remove('hidden');
+            
+            btn4.style.display = 'block';
+            btn4.classList.add('shuffled');
+            btn4.style.left = (container.clientWidth / 2 - btn4.clientWidth / 2) + 'px';
+            btn4.style.top = (container.clientHeight / 2 - btn4.clientHeight / 2) + 'px';
+        }
+
+        function handleBtn4Click() {
+            if (!isFlying && !canProceed) {
+                isFlying = true;
+                btn4.classList.add('flying');
+                
+                let textIndex = 0;
+                document.getElementById('questionText').innerText = teaseTexts[textIndex];
+                teaseInterval = setInterval(() => {
+                    textIndex = (textIndex + 1) % teaseTexts.length;
+                    document.getElementById('questionText').innerText = teaseTexts[textIndex];
+                }, 1000);
+
+                setTimeout(() => {
+                    clearInterval(teaseInterval);
+                    isFlying = false;
+                    btn4.classList.remove('flying');
+                    
+                    btn4.style.position = 'absolute';
+                    btn4.style.top = '50%';
+                    btn4.style.left = '50%';
+                    btn4.style.transform = 'translate(-50%, -50%) scale(1.2)';
+                    
+                    document.getElementById('questionText').innerText = "Okay okay, click it now! 🧸💖";
+                    canProceed = true;
+                }, 5000);
+            } else if (canProceed) {
+                gamePage.classList.add('fade-out');
+                setTimeout(() => {
+                    gamePage.classList.add('hidden');
+                    teddyPaperPage.classList.remove('hidden');
+                }, 500);
+            }
+        }
+
+        function goToLetterPage() {
+            teddyPaperPage.classList.add('fade-out');
+            setTimeout(() => {
+                teddyPaperPage.classList.add('hidden');
+                letterPage.classList.remove('hidden');
+            }, 500);
+        }
+
+        function goToMeltPage() {
+            letterPage.classList.add('fade-out');
+            setTimeout(() => {
+                letterPage.classList.add('hidden');
+                meltPage.classList.remove('hidden');
+                
+                if (music) {
+                    music.play().catch(e => console.log("Audio target context:", e));
+                }
+                triggerConfetti();
+            }, 500);
+        }
+
+        function triggerConfetti() {
+            var duration = 7 * 1000;
+            var end = Date.now() + duration;
+
+            (function frame() {
+                confetti({
+                    particleCount: 4,
+                    angle: 60,
+                    spread: 60,
+                    origin: { x: 0 },
+                    colors: ['#ff4d6d', '#ff758f', '#ffb3c6', '#ffffff']
+                });
+                confetti({
+                    particleCount: 4,
+                    angle: 120,
+                    spread: 60,
+                    origin: { x: 1 },
+                    colors: ['#ff4d6d', '#ff758f', '#ffb3c6', '#ffffff']
+                });
+
+                if (Date.now() < end) {
+                    requestAnimationFrame(frame);
+                }
+            }());
+        }
+    </script>
+</body>
+</html>
